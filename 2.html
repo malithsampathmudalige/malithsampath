@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malith Sampath | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* Floating Animation for Hero Image */
+        .float-anim { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Gradient Text Styling */
+        .gradient-text {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Smooth Mobile Menu Transition */
+        #mobile-menu {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 0;
+            opacity: 0;
+            transform: translateY(-10px);
+            pointer-events: none;
+        }
+        #mobile-menu.open {
+            max-height: 500px;
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Skill Card Hover Transitions */
+        .skill-card { transition: all 0.3s ease; }
+        .skill-card:hover { transform: translateY(-5px); }
+    </style>
+</head>
+<body class="bg-[#f8fafc] dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans leading-normal overflow-x-hidden transition-colors duration-300">
+
+    <nav class="sticky top-0 bg-white/80 dark:bg-slate-950/80 backdrop-blur-lg border-b border-slate-200 dark:border-slate-800 z-[100]">
+        <div class="max-w-6xl mx-auto px-4 md:px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-black gradient-text">Malith Sampath</h1>
+            
+            <div class="hidden md:flex space-x-8 text-sm font-bold tracking-wide uppercase">
+                <a href="#about" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">About</a>
+                <a href="#skills" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Skills</a>
+                <a href="#education" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Education</a>
+                <a href="#certificates" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Certificates</a>
+            </div>
+
+            <div class="flex items-center space-x-3 md:space-x-4">
+                <button id="theme-btn" class="p-2 w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-yellow-400 hover:ring-2 ring-blue-500 transition-all flex items-center justify-center">
+                    <i class="fas fa-moon dark:hidden text-lg"></i>
+                    <i class="fas fa-sun hidden dark:block text-lg"></i>
+                </button>
+
+                <a href="mailto:malith@example.com" class="hidden sm:inline-block bg-blue-600 text-white px-5 py-2 rounded-xl text-sm font-bold hover:bg-blue-700 transition shadow-md">Let's Talk</a>
+                
+                <button id="menu-btn" class="md:hidden text-slate-800 dark:text-white text-2xl focus:outline-none transition-transform duration-300">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="md:hidden bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 px-6 py-6 space-y-4 shadow-xl overflow-hidden">
+            <a href="#about" class="block text-lg font-bold hover:text-blue-600 dark:hover:text-blue-400">About</a>
+            <a href="#skills" class="block text-lg font-bold hover:text-blue-600 dark:hover:text-blue-400">Skills</a>
+            <a href="#education" class="block text-lg font-bold hover:text-blue-600 dark:hover:text-blue-400">Education</a>
+            <a href="#certificates" class="block text-lg font-bold hover:text-blue-600 dark:hover:text-blue-400">Certificates</a>
+            <hr class="border-slate-100 dark:border-slate-800">
+            <a href="mailto:malith@example.com" class="block w-full text-center bg-blue-600 text-white py-3 rounded-xl font-bold">Contact Me</a>
+        </div>
+    </nav>
+
+    <header class="relative py-12 md:py-20 lg:py-32 bg-white dark:bg-slate-950 overflow-hidden transition-colors duration-300">
+        <div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-72 h-72 md:w-96 md:h-96 bg-blue-50 dark:bg-blue-900/10 rounded-full blur-3xl opacity-50"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+            <div data-aos="fade-right" data-aos-duration="1000" class="text-center lg:text-left order-2 lg:order-1">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-[10px] md:text-xs font-black uppercase tracking-widest mb-6 tracking-widest">Available for Projects</span>
+                <h2 class="text-4xl md:text-6xl lg:text-8xl font-black mb-6 tracking-tighter leading-tight lg:leading-[0.9]">
+                    Hi, I'm <br class="hidden lg:block"><span class="gradient-text">Malith Sampath</span>
+                </h2>
+                <p class="text-base md:text-xl text-slate-500 dark:text-slate-400 mb-8 md:mb-10 leading-relaxed max-w-lg mx-auto lg:mx-0">
+                    19-Year-Old Dedicated Student, <span class="text-slate-900 dark:text-white font-semibold underline decoration-blue-500 underline-offset-4">Web Developer</span> & Digital Creator based in Sri Lanka.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="mailto:malith@example.com" class="bg-slate-900 dark:bg-blue-600 text-white px-8 md:px-10 py-4 rounded-2xl font-bold hover:bg-blue-700 transition shadow-xl flex items-center justify-center group">
+                        Contact Me <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex justify-center order-1 lg:order-2" data-aos="zoom-in" data-aos-duration="1200">
+                <div class="relative float-anim">
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-blue-400 to-purple-500 rounded-[2.5rem] md:rounded-[3rem] blur opacity-20"></div>
+                    <img src="img/malith-sampath.jpg" alt="Malith Sampath" class="relative w-64 h-64 md:w-80 md:h-80 lg:w-[420px] lg:h-[420px] object-cover rounded-[2rem] md:rounded-[2.5rem] shadow-2xl border-[8px] md:border-[12px] border-white dark:border-slate-900">
+                    
+                    <div class="absolute -bottom-4 -right-4 bg-white dark:bg-slate-900 p-4 md:p-6 rounded-2xl md:rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-800 hidden sm:block">
+                        <div class="flex items-center gap-3 md:gap-4">
+                            <div class="bg-green-100 dark:bg-green-900/30 p-2 md:p-3 rounded-xl md:rounded-2xl text-green-600 dark:text-green-400"><i class="fas fa-rocket text-sm md:text-xl"></i></div>
+                            <div>
+                                <p class="text-[8px] md:text-[10px] text-slate-400 font-black uppercase tracking-tighter">Core Specialty</p>
+                                <p class="text-sm md:text-lg font-black text-slate-800 dark:text-white leading-tight">Web Design & ICT</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6" data-aos="fade-up">
+            <h3 class="text-xs font-black text-blue-600 dark:text-blue-400 uppercase tracking-[0.2em] mb-4">Discovery</h3>
+            <h2 class="text-3xl md:text-4xl font-black mb-6 md:mb-8 leading-tight">Building digital experiences <br class="hidden md:block">with passion and precision.</h2>
+            <p class="text-slate-600 dark:text-slate-300 text-base md:text-xl leading-relaxed">
+                I’m <strong>Malith Sampath</strong>, a dedicated student and digital creator with a strong interest in <strong>web development, graphic design, and ICT</strong>. I enjoy building modern, responsive websites and creating visually appealing digital content. I faced for the <strong>GCE A/Ls in Combined Maths, Physics, and ICT</strong> and now I am waiting for the results. I focus on developing my skills and turning creative ideas into meaningful projects. My goal is to grow as a designer and developer while contributing valuable work to the digital space.
+            </p>
+        </div>
+    </section>
+
+    <section id="skills" class="py-16 md:py-24 bg-white dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12 md:mb-16" data-aos="fade-up">
+                <h3 class="text-xs font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-2">Expertise</h3>
+                <h2 class="text-3xl md:text-4xl font-black">My Tech Stack</h2>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-8">
+                <div data-aos="flip-left" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-orange-500 text-center">
+                    <i class="fab fa-html5 text-4xl md:text-5xl text-orange-500 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">HTML5</p>
+                </div>
+                <div data-aos="flip-left" data-aos-delay="100" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-blue-500 text-center">
+                    <i class="fab fa-css3-alt text-4xl md:text-5xl text-blue-500 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">CSS3</p>
+                </div>
+                <div data-aos="flip-left" data-aos-delay="200" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-yellow-500 text-center">
+                    <i class="fab fa-js text-4xl md:text-5xl text-yellow-500 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">JavaScript</p>
+                </div>
+                <div data-aos="flip-left" data-aos-delay="300" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-purple-600 text-center">
+                    <i class="fab fa-bootstrap text-4xl md:text-5xl text-purple-600 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">Bootstrap</p>
+                </div>
+                <div data-aos="flip-left" data-aos-delay="400" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-blue-400 text-center">
+                    <i class="fab fa-python text-4xl md:text-5xl text-blue-400 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">Python</p>
+                </div>
+                <div data-aos="flip-left" data-aos-delay="500" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-indigo-600 text-center">
+                    <i class="fab fa-php text-4xl md:text-5xl text-indigo-600 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">PHP</p>
+                </div>
+                <div data-aos="flip-left" data-aos-delay="600" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-slate-400 text-center">
+                    <i class="fas fa-database text-4xl md:text-5xl text-slate-800 dark:text-slate-300 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">MySQL</p>
+                </div>
+                <div data-aos="flip-left" data-aos-delay="700" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-blue-800 text-center">
+                    <i class="fas fa-image text-4xl md:text-5xl text-blue-800 dark:text-blue-400 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">Photoshop</p>
+                </div>
+                <div data-aos="flip-left" data-aos-delay="800" class="skill-card group bg-white dark:bg-slate-900 p-6 md:p-8 rounded-[1.5rem] md:rounded-[2rem] shadow-sm border border-slate-100 dark:border-slate-800 hover:border-cyan-500 text-center">
+                    <i class="fas fa-paint-brush text-4xl md:text-5xl text-cyan-500 mb-4 group-hover:scale-110"></i>
+                    <p class="font-black text-slate-700 dark:text-slate-200 text-sm md:text-base">Canva</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education" class="py-16 md:py-24 bg-slate-50 dark:bg-slate-900 overflow-hidden transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-6">
+            <h3 class="text-xs font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-10">Learning Path</h3>
+            <div class="relative border-l-4 border-slate-200 dark:border-slate-800 ml-4 space-y-12">
+                <div class="relative pl-10" data-aos="fade-left">
+                    <div class="absolute -left-[14px] top-0 bg-blue-600 h-6 w-6 rounded-full border-4 border-white dark:border-slate-900 shadow-xl"></div>
+                    <p class="text-blue-600 dark:text-blue-400 font-black text-[10px] uppercase tracking-widest mb-2">Status: Results Pending</p>
+                    <h4 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white leading-none">GCE Advanced Level</h4>
+                    <p class="text-slate-500 dark:text-slate-400 font-bold mt-2">Mahinda College,Galle</p>
+                    <p class="text-slate-600 dark:text-slate-300 mt-4 italic bg-white dark:bg-slate-950 p-4 rounded-2xl border border-slate-100 dark:border-slate-800 inline-block text-sm">Combined Mathematics, Physics, and ICT</p>
+                </div>
+                <div class="relative pl-10" data-aos="fade-left" data-aos-delay="200">
+                    <div class="absolute -left-[14px] top-0 bg-slate-300 dark:bg-slate-700 h-6 w-6 rounded-full border-4 border-white dark:border-slate-900"></div>
+                    <p class="text-slate-400 font-black text-[10px] uppercase tracking-widest mb-2">Completed</p>
+                    <h4 class="text-xl md:text-2xl font-black text-slate-900 dark:text-white leading-none">GCE Ordinary Level</h4>
+                    <p class="text-slate-500 dark:text-slate-400 font-bold mt-2">G/Angulugaha M.V.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates" class="py-16 md:py-24 bg-white dark:bg-slate-950 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-6">
+            <h3 class="text-center text-xs font-black text-blue-600 dark:text-blue-400 uppercase tracking-widest mb-12">Credentials</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-2 gap-6 md:gap-8 max-w-5xl mx-auto">
+                
+                <div class="p-6 md:p-8 rounded-[2rem] bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:shadow-xl group transition-all" data-aos="fade-up">
+                    <img src="img/uom.jpeg" alt="University of Moratuwa Logo" class="w-14 h-14 md:w-16 md:h-16 mb-6 object-contain filter drop-shadow-sm dark:drop-shadow-[0_4px_6px_rgba(255,255,255,0.1)]">
+                    
+                    <h4 class="text-lg md:text-xl font-black mb-2 leading-tight dark:text-white">Certificate in Web Development</h4>
+                    <p class="text-blue-600 dark:text-blue-400 font-bold text-sm mb-1">University of Moratuwa</p>
+                    <p class="text-slate-500 dark:text-slate-400 font-medium text-xs">Issued: Jan 2023</p>
+                </div>
+
+                <div class="p-6 md:p-8 rounded-[2rem] bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-800 hover:shadow-xl group transition-all" data-aos="fade-up" data-aos-delay="100">
+                     <img src="img/uom.jpeg" alt="University of Moratuwa Logo" class="w-14 h-14 md:w-16 md:h-16 mb-6 object-contain filter drop-shadow-sm dark:drop-shadow-[0_4px_6px_rgba(255,255,255,0.1)]">
+
+                    <h4 class="text-lg md:text-xl font-black mb-2 leading-tight dark:text-white">Certificate in Programming in Python</h4>
+                    <p class="text-blue-600 dark:text-blue-400 font-bold text-sm mb-1">University of Moratuwa</p>
+                    <p class="text-slate-500 dark:text-slate-400 font-medium text-xs">Issued: 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-16 md:py-20 bg-slate-900 dark:bg-black text-white text-center px-6 transition-colors duration-300">
+        <h2 class="text-2xl md:text-3xl font-black mb-8 italic">Malith Sampath</h2>
+        <div class="flex justify-center space-x-6 md:space-x-8 mb-12">
+            <a href="#" class="text-slate-400 hover:text-white transition-colors text-xl md:text-2xl"><i class="fab fa-github"></i></a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors text-xl md:text-2xl"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="text-slate-400 hover:text-white transition-colors text-xl md:text-2xl"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p class="text-slate-500 text-[10px] md:text-xs font-bold uppercase tracking-widest leading-loose">
+            &copy; 2025 Malith Sampath. <br class="sm:hidden"> Developed with Passion in Sri Lanka.
+        </p>
+    </footer>
+
+    <a href="#" class="fixed bottom-6 right-6 md:bottom-8 md:right-8 bg-blue-600 text-white w-10 h-10 md:w-12 md:h-12 rounded-xl md:rounded-2xl flex items-center justify-center shadow-2xl hover:bg-blue-700 transition-all z-[99]">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({ once: true, offset: 50 });
+
+        // Smooth Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileMenu = document.getElementById('mobile-menu');
+        
+        menuBtn.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('open');
+            if(isOpen) {
+                menuIcon.classList.replace('fa-bars', 'fa-times');
+                menuBtn.style.transform = "rotate(90deg)";
+            } else {
+                menuIcon.classList.replace('fa-times', 'fa-bars');
+                menuBtn.style.transform = "rotate(0deg)";
+            }
+        });
+
+        // Theme Toggle Logic
+        const themeBtn = document.getElementById('theme-btn');
+        const html = document.documentElement;
+
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        themeBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+        });
+
+        // Close menu when clicking links
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuIcon.classList.replace('fa-times', 'fa-bars');
+                menuBtn.style.transform = "rotate(0deg)";
+            });
+        });
+    </script>
+</body>
+</html>
